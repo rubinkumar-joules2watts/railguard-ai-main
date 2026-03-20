@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Dark is the default theme ─────────────────────────────── */
+  :root {
+    --background: 226 42% 5%;
+    --foreground: 220 14% 96%;
+
+    --card: 226 38% 9%;
+    --card-foreground: 220 14% 96%;
+
+    --popover: 226 38% 9%;
+    --popover-foreground: 220 14% 96%;
+
+    --primary: 258 91% 68%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 226 38% 13%;
+    --secondary-foreground: 220 14% 90%;
+
+    --muted: 226 38% 13%;
+    --muted-foreground: 220 9% 52%;
+
+    --accent: 226 38% 16%;
+    --accent-foreground: 220 14% 96%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 226 38% 16%;
+    --input: 226 38% 16%;
+    --ring: 258 91% 68%;
+
+    --radius: 0.75rem;
+
+    --rail-blue: 221 83% 60%;
+    --loss-red: 0 84% 60%;
+    --recovery-green: 142 71% 50%;
+    --industrial-gray: 220 14% 96%;
+    --surface-hover: 226 38% 12%;
+
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.45);
+    --transition-timing: cubic-bezier(0.2, 0, 0, 1);
+
+    --sidebar-background: 226 38% 7%;
+    --sidebar-foreground: 220 14% 90%;
+    --sidebar-primary: 258 91% 68%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 226 38% 13%;
+    --sidebar-accent-foreground: 220 14% 90%;
+    --sidebar-border: 226 38% 14%;
+    --sidebar-ring: 258 91% 68%;
+  }
+
+  /* ── Light override ─────────────────────────────────────────── */
+  .light {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 27%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    --primary: 258 91% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 215 25% 27%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 20% 94%;
+    --accent-foreground: 215 25% 27%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 214 32% 89%;
+    --input: 214 32% 89%;
+    --ring: 258 91% 58%;
+
+    --radius: 0.75rem;
+
+    --rail-blue: 221 83% 53%;
+    --loss-red: 0 84% 60%;
+    --recovery-green: 142 71% 45%;
+    --industrial-gray: 215 25% 27%;
+    --surface-hover: 210 20% 97%;
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.10);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 258 91% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 258 91% 58%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+}
+
+@layer components {
+
+  /* ── Cards ──────────────────────────────────────────────────── */
+  .dashboard-card {
+    @apply bg-card border border-border overflow-hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 200ms var(--transition-timing), transform 200ms var(--transition-timing);
+  }
+  .dashboard-card:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card-header {
+    @apply px-5 py-4 border-b border-border flex justify-between items-center;
+  }
+
+  .card-title {
+    @apply font-bold text-sm uppercase tracking-[0.15em] flex items-center gap-2 text-foreground;
+  }
+
+  /* ── KPI typography ─────────────────────────────────────────── */
+  .kpi-label { @apply text-[11px] font-semibold uppercase tracking-wider text-muted-foreground; }
+  .kpi-value { @apply text-3xl font-mono font-bold; }
+
+  /* ── Table ──────────────────────────────────────────────────── */
+  .table-header { @apply text-[11px] uppercase tracking-[0.15em] font-semibold p-4 text-muted-foreground; }
+  .table-cell   { @apply p-4 text-sm; }
+  .table-row    { @apply border-t border-border transition-colors; }
+  .table-row:hover { background: hsl(var(--surface-hover)); }
+
+  /* ── Badges ─────────────────────────────────────────────────── */
+  .badge-ai {
+    @apply px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md;
+    background: hsl(var(--primary) / 0.12);
+    color: hsl(var(--primary));
+    border: 1px solid hsl(var(--primary) / 0.2);
+  }
+  .badge-danger {
+    @apply px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md;
+    background: hsl(var(--loss-red) / 0.12);
+    color: hsl(var(--loss-red));
+    border: 1px solid hsl(var(--loss-red) / 0.2);
+  }
+  .badge-success {
+    @apply px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md;
+    background: hsl(var(--recovery-green) / 0.12);
+    color: hsl(var(--recovery-green));
+    border: 1px solid hsl(var(--recovery-green) / 0.2);
+  }
+  .badge-default {
+    @apply px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-secondary text-muted-foreground;
+  }
+
+  /* ── Buttons ────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply px-4 py-2 text-sm font-semibold transition-all rounded-lg;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 14px hsl(var(--primary) / 0.3);
+  }
+  .btn-primary:hover {
+    background: hsl(258, 91%, 62%);
+    box-shadow: 0 6px 20px hsl(var(--primary) / 0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-secondary border border-border text-sm font-medium transition-all rounded-lg;
+    color: hsl(var(--foreground));
+  }
+  .btn-secondary:hover { background: hsl(var(--accent)); }
+
+  /* ── Insight box ────────────────────────────────────────────── */
+  .insight-box {
+    @apply p-4 text-xs leading-relaxed rounded-lg;
+    background: hsl(var(--primary) / 0.08);
+    border: 1px solid hsl(var(--primary) / 0.15);
+    color: hsl(var(--primary) / 0.9);
+  }
+
+  /* ── Severity accents ───────────────────────────────────────── */
+  .severity-high   { border-left: 3px solid hsl(var(--loss-red)); }
+  .severity-medium { border-left: 3px solid hsl(40, 96%, 53%); }
+
+  /* ── Semantic text colours ──────────────────────────────────── */
+  .text-loss     { color: hsl(var(--loss-red)); }
+  .text-recovery { color: hsl(var(--recovery-green)); }
+  .text-rail     { color: hsl(var(--rail-blue)); }
+
+  /* ── Top nav pills ──────────────────────────────────────────── */
+  .nav-pill-active {
+    @apply px-4 py-1.5 text-sm font-semibold rounded-full transition-all;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 2px 10px hsl(var(--primary) / 0.35);
+  }
+  .nav-pill-inactive {
+    @apply px-4 py-1.5 text-sm font-medium rounded-full transition-all text-muted-foreground;
+  }
+  .nav-pill-inactive:hover {
+    color: hsl(var(--foreground));
+    background: hsl(var(--secondary));
+  }
+
+  /* ── Icon button ────────────────────────────────────────────── */
+  .icon-btn {
+    @apply w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-muted-foreground transition-colors;
+  }
+  .icon-btn:hover { @apply text-foreground bg-accent; }
+}
